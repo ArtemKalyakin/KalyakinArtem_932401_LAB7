@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Фильмы — Лабораторная №7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>Фильмы</h2>
+<section>
+  <h3>Добавить фильм</h3>
+  <form id="addForm">
+    <div class="form-row">
+      <input name="title" placeholder="Название" required>
+      <input name="genre" placeholder="Жанр" required>
+      <input name="rating" type="number" step="0.1" min="0" max="10" placeholder="Рейтинг 0–10" required>
+      <input name="release_year" type="number" placeholder="Год" required>
+      <button type="submit">Добавить</button>
+    </div>
+    <div class="msg" id="addMsg"></div>
+  </form>
+</section>
+
+<section>
+  <h3>Фильтры</h3>
+  <input id="fGenre" placeholder="Жанр (например, action)">
+  <input id="fMinRating" type="number" step="0.1" placeholder="Мин. рейтинг">
+  <button onclick="load()">Применить</button>
+  <button class="secondary" onclick="resetFilters()">Сбросить</button>
+</section>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Название</th><th>Жанр</th>
+      <th>Рейтинг</th><th>Год</th><th>Действия</th>
+    </tr>
+  </thead>
+  <tbody id="tbody">
+    <tr><td colspan="6" class="empty">Загрузка...</td></tr>
+  </tbody>
+</table>
+
+<script>
+const API = '/api/movies';
+
+async function load() {
+  const genre = document.getElementById('fGenre').value.trim();
+  const minRating = document.getElementById('fMinRating').value;
+  const params = new URLSearchParams();
+  if (genre) params.set('genre', genre);
+  if (minRating) params.set('minRating', minRating);
+
+  try {
+    const res = await fetch(`${API}?${params}`);
+    const data = await res.json();
+    if (!res.ok) { renderError(data.error || 'Ошибка загрузки'); return; }
+    if (!data.length) {
+      document.getElementById('tbody').innerHTML = '<tr><td colspan="6" class="empty">Нет фильмов</td></tr>';
+      return;
+    }
+    document.getElementById('tbody').innerHTML = data.map(m => `
+      <tr>
+        <td>${m.id}</td>
+        <td>${escapeHtml(m.title)}</td>
+        <td>${escapeHtml(m.genre)}</td>
+        <td>${m.rating}</td>
+        <td>${m.release_year}</td>
+        <td class="actions">
+          <button onclick="editMovie(${m.id}, '${escapeAttr(m.title)}', '${escapeAttr(m.genre)}', ${m.rating}, ${m.release_year})">✏️</button>
+          <button class="danger" onclick="deleteMovie(${m.id})">🗑️</button>
+        </td>
+      </tr>
+    `).join('');
+  } catch (e) { renderError(e.message); }
+}
+
+function renderError(text) {
+  document.getElementById('tbody').innerHTML = `<tr><td colspan="6" class="empty" style="color:#c0392b">${escapeHtml(text)}</td></tr>`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function escapeAttr(s) { return String(s).replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+document.getElementById('addForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const body = {
+    title: f.title.value.trim(), genre: f.genre.value.trim(),
+    rating: Number(f.rating.value), release_year: Number(f.release_year.value),
+  };
+  const msg = document.getElementById('addMsg');
+  msg.textContent = '';
+  const res = await fetch(API, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok) { msg.textContent = 'Ошибка: ' + (data.errors ? data.errors.join('; ') : data.error); return; }
+  f.reset(); load();
+});
+
+async function editMovie(id, title, genre, rating, year) {
+  const newTitle = prompt('Название:', title); if (newTitle === null) return;
+  const newGenre = prompt('Жанр:', genre); if (newGenre === null) return;
+  const newRating = prompt('Рейтинг (0–10):', rating); if (newRating === null) return;
+  const newYear = prompt('Год:', year); if (newYear === null) return;
+  const res = await fetch(`${API}/${id}`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: newTitle.trim(), genre: newGenre.trim(), rating: Number(newRating), release_year: Number(newYear) }),
+  });
+  const data = await res.json();
+  if (!res.ok) { alert('Ошибка: ' + (data.errors ? data.errors.join('; ') : data.error)); return; }
+  load();
+}
+
+async function deleteMovie(id) {
+  if (!confirm('Удалить фильм #' + id + '?')) return;
+  const res = await fetch(`${API}/${id}`, { method: 'DELETE' });
+  if (!res.ok) { const data = await res.json().catch(() => ({})); alert('Ошибка: ' + (data.error || res.status)); return; }
+  load();
+}
+
+function resetFilters() {
+  document.getElementById('fGenre').value = '';
+  document.getElementById('fMinRating').value = '';
+  load();
+}
+load();
+</script>
+</body>
+</html>
