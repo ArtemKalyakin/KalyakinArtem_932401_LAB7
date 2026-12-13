@@ -48,19 +48,6 @@ DELETE /api/movies/:id — удаление фильма из БД.
 Блок фильтров (по жанру и минимальному рейтингу).
 Кнопки действий (Редактировать/Удалить) для каждой строки.
 Инструкция по запуску на компьютере
- <img width="441" height="108" alt="Снимок экрана 2026-12-13 в 21 36 22" src="https://github.com/user-attachments/assets/aeb5e81c-036e-484f-ab4d-0690073660ef" />
-<img width="1221" height="795" alt="Снимок экрана 2026-11-06 в 14 04 22" src="https://github.com/user-attachments/assets/25ff0d24-91f5-4a01-861f-c9a1ccfda282" />
-<img width="738" height="432" alt="Снимок экрана 2026-11-07 в 01 39 44" src="https://github.com/user-attachments/assets/0a42899f-2076-47b9-a227-6fbd73c12ca8" />
-<img width="692" height="882" alt="Снимок экрана 2026-11-10 в 15 55 16" src="https://github.com/user-attachments/assets/7080cd97-e350-4b03-a45d-46278ba3a3f0" />
-<img width="703" height="700" alt="Снимок экрана 2026-11-12 в 00 23 06" src="https://github.com/user-attachments/assets/db4893ba-608b-41f9-b814-f96174098140" />
-<img width="1920" height="1080" alt="Снимок экрана 2026-11-15 в 22 58 09" src="https://github.com/user-attachments/assets/e3dbf6c6-0c24-4feb-a06f-72edc4956c09" />
-<img width="1680" height="1050" alt="Снимок экрана 2026-11-15 в 22 58 09 (2)" src="https://github.com/user-attachments/assets/a94c9796-dc2a-4eed-9fad-7274e9c5bd22" />
-<img width="411" height="275" alt="Снимок экрана 2026-11-19 в 23 43 43" src="https://github.com/user-attachments/assets/9977fc48-1b0f-4f39-bc4d-cecf5a67af89" />
-<img width="1680" height="1050" alt="Снимок экрана 2026-11-20 в 00 38 15" src="https://github.com/user-attachments/assets/8674fa4f-3023-4209-88dc-fc419a6b8279" />
-<img width="317" height="168" alt="Снимок экрана 2026-11-28 в 11 04 54" src="https://github.com/user-attachments/assets/bea49cb7-4db0-4f1c-a81b-eee1c0d0a9dd" />
-<img width="915" height="264" alt="Снимок экрана 2026-12-04 в 01 23 10" src="https://github.com/user-attachments/assets/d63d93db-8c91-445d-a1cd-ba525d0369eb" />
-<img width="1680" height="1050" alt="Снимок экрана 2026-12-08 в 20 35 51" src="https://github.com/user-attachments/assets/8a496fc3-c1d6-46e2-9d10-93e7fab1da8f" />
-<img width="1460" height="998" alt="Снимок экрана 2026-12-08 в 20 58 05" src="https://github.com/user-attachments/assets/26c5963e-7f3d-4030-bf8c-086849159c3a" />
 <img width="1153" height="709" alt="Снимок экрана 2026-12-13 в 21 30 20" src="https://github.com/user-attachments/assets/ffab02fb-f4c7-4d1f-8dd4-462f52a011e7" />
 
 Требования
